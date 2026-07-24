@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket Burger — Smashed Fresh Daily | Premium Burgers, Fries &amp; Shakes</title>
+<meta name="description" content="Rocket Burger serves fresh smashed burgers, crispy fries and handcrafted shakes made every day. Order now or find a Rocket Burger location near you.">
+<meta property="og:title" content="Rocket Burger — Fuel Your Hunger.">
+<meta property="og:description" content="Fresh smashed burgers, crispy fries and handcrafted sauces made every day.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          char: '#111111',
+          chardeep: '#0b0a09',
+          charraised: '#1a1613',
+          charraised2: '#221d18',
+          ember: '#ff4526',
+          flame: '#ff9a1f',
+          cream: '#f7f2e9',
+          smoke: '#9c948c',
+        },
+        fontFamily: {
+          display: ['"Archivo Black"', 'sans-serif'],
+          body: ['"Manrope"', 'sans-serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --ember:#ff4526;
+    --flame:#ff9a1f;
+    --cream:#f7f2e9;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:#111111;}
+  section, header{scroll-margin-top:92px;}
+  ::selection{background:var(--ember);color:#111111;}
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:#111111;}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(var(--ember),var(--flame));border-radius:10px;}
+
+  /* Typography */
+  .hero-title{font-family:'Archivo Black',sans-serif;font-size:clamp(2.85rem,7.6vw,6.4rem);line-height:0.96;letter-spacing:-0.02em;}
+  .section-title{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,4.4vw,3.15rem);line-height:1.05;letter-spacing:-0.01em;}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--flame);}
+  .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px 3px rgba(255,69,38,.7);flex-shrink:0;}
+
+  .text-gradient{background:linear-gradient(100deg,var(--ember),var(--flame));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  /* Glass */
+  .glass{background:rgba(247,242,233,0.045);backdrop-filter:blur(20px) saturate(120%);-webkit-backdrop-filter:blur(20px) saturate(120%);border:1px solid rgba(247,242,233,0.09);}
+
+  /* Buttons */
+  .btn-primary{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 2.1rem;border-radius:9999px;font-family:'Manrope',sans-serif;font-weight:800;font-size:.95rem;color:#111111;background:linear-gradient(135deg,var(--ember),var(--flame));box-shadow:0 10px 30px -8px rgba(255,69,38,.6);transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s ease;}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 18px 40px -6px rgba(255,69,38,.75);}
+  .btn-primary:active{transform:translateY(-1px) scale(.98);}
+
+  .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:1rem 2.1rem;border-radius:9999px;font-family:'Manrope',sans-serif;font-weight:700;font-size:.95rem;color:var(--cream);background:rgba(247,242,233,.05);border:1px solid rgba(247,242,233,.18);backdrop-filter:blur(12px);transition:all .4s cubic-bezier(.16,1,.3,1);}
+  .btn-secondary:hover{background:rgba(247,242,233,.1);border-color:rgba(247,242,233,.4);transform:translateY(-3px);}
+
+  /* Nav link underline */
+  .nav-link{position:relative;padding-bottom:5px;color:rgba(247,242,233,.75);transition:color .3s;}
+  .nav-link:hover{color:var(--cream);}
+  .nav-link::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:linear-gradient(90deg,var(--ember),var(--flame));transition:width .4s cubic-bezier(.16,1,.3,1);}
+  .nav-link:hover::after{width:100%;}
+
+  /* Cards */
+  .card-hover{transition:transform .55s cubic-bezier(.16,1,.3,1), box-shadow .55s ease, border-color .55s ease;}
+  .card-hover:hover{transform:translateY(-8px);box-shadow:0 26px 50px -14px rgba(0,0,0,.55);border-color:rgba(255,154,31,.35);}
+
+  /* Ticket price tag */
+  .price-tag{font-family:'Space Mono',monospace;font-weight:700;font-size:.85rem;color:#111111;background:linear-gradient(135deg,var(--flame),var(--ember));padding:.42rem .85rem;border-radius:.55rem;transform:rotate(-4deg);box-shadow:0 12px 24px -6px rgba(255,69,38,.6);border:1.5px dashed rgba(17,17,17,.4);letter-spacing:.01em;}
+
+  .tag-badge{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:rgba(17,17,17,.65);backdrop-filter:blur(8px);border:1px solid rgba(247,242,233,.28);padding:.32rem .7rem;border-radius:9999px;}
+
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* Hero glow */
+  .glow-blob{position:absolute;inset:-14%;background:radial-gradient(circle at 50% 45%, rgba(255,69,38,.5), rgba(255,154,31,.16) 45%, transparent 70%);filter:blur(70px);animation:pulseGlow 6s ease-in-out infinite;z-index:0;}
+  @keyframes pulseGlow{0%,100%{opacity:.65;transform:scale(1);}50%{opacity:1;transform:scale(1.07);}}
+
+  /* Embers */
+  .ember-particle{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:var(--flame);box-shadow:0 0 8px 2px var(--ember);opacity:0;animation:emberRise linear infinite;}
+  @keyframes emberRise{0%{transform:translateY(0) translateX(0);opacity:0;}12%{opacity:1;}100%{transform:translateY(-460px) translateX(var(--drift,20px));opacity:0;}}
+
+  /* Loader */
+  #loader{position:fixed;inset:0;z-index:100;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4rem;transition:opacity .6s ease, visibility .6s ease;}
+  #loader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .loader-ring{width:54px;height:54px;border-radius:50%;border:2px solid rgba(247,242,233,.1);border-top-color:var(--ember);border-right-color:var(--flame);animation:spin .85s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* Grid texture */
+  .grid-texture{background-image:linear-gradient(rgba(247,242,233,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(247,242,233,.045) 1px, transparent 1px);background-size:34px 34px;}
+
+  .ticket-divider{border-top:1.5px dashed rgba(247,242,233,.18);}
+
+  /* Quote mark */
+  .quote-mark::before{content:'“';font-family:Georgia,serif;font-size:3.2rem;line-height:0;background:linear-gradient(100deg,var(--ember),var(--flame));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;transform:translateY(14px);}
+
+  /* Mobile menu */
+  #mobileMenu{transition:opacity .45s ease, visibility .45s ease;}
+  #mobileMenu.closed{opacity:0;visibility:hidden;}
+
+  input:focus, textarea:focus, select:focus{outline:none;box-shadow:0 0 0 3px rgba(255,69,38,.3);border-color:var(--ember) !important;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+
+<body class="bg-char text-cream font-body antialiased overflow-x-hidden">
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-ring"></div>
+  <p class="font-mono text-[11px] tracking-[0.35em] text-smoke uppercase">Firing up the grill</p>
+</div>
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-20">
+    <a href="#home" class="flex items-center gap-2.5 shrink-0">
+      <svg viewBox="0 0 24 24" fill="none" class="w-7 h-7">
+        <defs><linearGradient id="flameGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4526"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient></defs>
+        <path d="M12 2c1 3-2 4.2-2 7.2a4 4 0 0 0 8 0c0-1.2-.5-2.2-1-3.2 1 0 3.4 2.2 3.4 6.4a6.4 6.4 0 0 1-12.8 0c0-4.4 2.4-6.6 4.4-10.4Z" fill="url(#flameGrad)"/>
+      </svg>
+      <span class="font-display text-2xl tracking-tight">ROCKET<span class="text-gradient">BURGER</span></span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-9 font-body text-sm" aria-label="Primary">
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#why" class="nav-link">Why Us</a>
+      <a href="#reviews" class="nav-link">Reviews</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#locations" class="nav-link">Locations</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="hidden lg:block">
+      <a href="#contact" class="btn-primary !py-2.5 !px-5 text-sm">Order Now</a>
+    </div>
+
+    <button id="menuToggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full glass" aria-label="Open menu" aria-expanded="false">
+      <svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+      <svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="w-5 h-5 hidden"><path d="M18 6 6 18"/><path d="M6 6l12 12"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="closed fixed inset-0 z-40 lg:hidden bg-char/97 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+  <a href="#menu" class="mobile-link font-display text-3xl">Menu</a>
+  <a href="#why" class="mobile-link font-display text-3xl">Why Us</a>
+  <a href="#reviews" class="mobile-link font-display text-3xl">Reviews</a>
+  <a href="#gallery" class="mobile-link font-display text-3xl">Gallery</a>
+  <a href="#locations" class="mobile-link font-display text-3xl">Locations</a>
+  <a href="#contact" class="mobile-link font-display text-3xl">Contact</a>
+  <a href="#contact" class="mobile-link btn-primary mt-4">Order Now</a>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section id="home" class="relative pt-36 pb-24 lg:pt-44 lg:pb-32 overflow-hidden">
+    <div class="absolute top-1/3 -left-40 w-[30rem] h-[30rem] bg-ember/10 rounded-full blur-[120px]"></div>
+    <div class="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16 lg:gap-10 items-center relative z-10">
+
+      <div class="order-2 lg:order-1">
+        <span class="eyebrow reveal">Smashed Fresh · Daily</span>
+        <h1 class="hero-title mt-6 reveal" style="transition-delay:.08s">Fuel Your<br><span class="text-gradient">Hunger.</span></h1>
+        <p class="mt-6 text-lg text-smoke max-w-md leading-relaxed reveal" style="transition-delay:.16s">Fresh smashed burgers, crispy fries and handcrafted sauces made every day.</p>
+
+        <div class="mt-10 flex flex-wrap gap-4 reveal" style="transition-delay:.24s">
+          <a href="#contact" class="btn-primary">
+            Order Now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a href="#menu" class="btn-secondary">View Menu</a>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-smoke reveal" style="transition-delay:.32s">
+          <span>Est. 2019</span>
+          <span class="w-1 h-1 rounded-full bg-ember"></span>
+          <span>2 Locations</span>
+          <span class="w-1 h-1 rounded-full bg-ember"></span>
+          <span>100% Fresh Beef</span>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 relative">
+        <div class="glow-blob"></div>
+        <div class="relative reveal" style="transition-delay:.1s">
+          <img
+            src="https://images.pexels.com/photos/37296924/pexels-photo-37296924.jpeg"
+            alt="A juicy Rocket Burger smashed beef patty with melted cheese, stacked high on a toasted bun"
+            class="relative z-10 w-full aspect-square object-cover rounded-[2.25rem] shadow-2xl border border-cream/10"
+            loading="eager" width="1400" height="1400">
+
+          <div class="absolute -bottom-6 -left-6 z-20 glass rounded-2xl px-5 py-4 hidden sm:flex items-center gap-3 shadow-xl">
+            <div class="flex text-flame">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            </div>
+            <div class="text-sm leading-tight">
+              <p class="font-bold text-base">4.9 / 5.0</p>
+              <p class="text-smoke text-sm">2,300+ reviews</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FEATURED MENU -->
+  <section id="menu" class="relative py-24 lg:py-32 bg-chardeep">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">The Menu</span>
+        <h2 class="section-title mt-5">Built To Order, Never Sitting Around.</h2>
+        <p class="mt-5 text-smoke text-lg leading-relaxed">Every patty is smashed fresh on the flat-top the moment your order comes in — no heat lamps, no shortcuts.</p>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Rocket Classic Burger -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheeseburger.jpg?width=1000" alt="Rocket Classic Burger with melted American cheese, lettuce and pickles on a toasted bun" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="tag-badge absolute top-4 left-4">Signature</span>
+            <span class="price-tag absolute bottom-4 right-4">$8.95</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Rocket Classic Burger</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Smashed beef patty, melted American cheese, shredded lettuce, pickles and our signature rocket sauce on a toasted brioche bun.</p>
+          </div>
+        </article>
+
+        <!-- Double Inferno Burger -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover" style="transition-delay:.05s">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheeseburger%202.jpg?width=1000" alt="Double Inferno Burger with two smashed patties, pepper-jack cheese and jalapeños" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="tag-badge absolute top-4 left-4">Spicy</span>
+            <span class="price-tag absolute bottom-4 right-4">$11.95</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Double Inferno Burger</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Two smashed patties, pepper-jack cheese, jalapeños, crispy onions and ghost-pepper aioli for those who like it hot.</p>
+          </div>
+        </article>
+
+        <!-- BBQ Bacon Burger -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover" style="transition-delay:.1s">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Homemade%20Cheeseburger.JPG?width=1000" alt="BBQ Bacon Burger with smoked cheddar, crispy onion straws and bourbon BBQ glaze" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="price-tag absolute bottom-4 right-4">$10.45</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">BBQ Bacon Burger</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Applewood bacon, smoked cheddar, crispy onion straws and bourbon BBQ glaze on a smashed beef patty.</p>
+          </div>
+        </article>
+
+        <!-- Crispy Chicken Burger -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chargrilled%20Chicken%20Burger.jpg?width=1000" alt="Crispy Chicken Burger with hand-breaded chicken, slaw and spicy honey mayo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="price-tag absolute bottom-4 right-4">$9.75</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Crispy Chicken Burger</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Buttermilk-brined chicken thigh, hand-breaded and fried golden, topped with slaw and spicy honey mayo.</p>
+          </div>
+        </article>
+
+        <!-- Loaded Fries -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover" style="transition-delay:.05s">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Loaded%20Bacon%20Fries%20at%20Vegan%20Temple%20Bar%20Amsterdam%20%2853927656362%29.jpg?width=1000" alt="Loaded Fries topped with melted cheddar, bacon bits and scallions" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="price-tag absolute bottom-4 right-4">$6.50</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Loaded Fries</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Hand-cut fries piled with melted cheddar, bacon bits, scallions and a drizzle of rocket sauce.</p>
+          </div>
+        </article>
+
+        <!-- Onion Rings -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover" style="transition-delay:.1s">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/OnionRings.JPG?width=1000" alt="A basket of crispy golden beer-battered onion rings" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="price-tag absolute bottom-4 right-4">$5.25</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Onion Rings</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Thick-cut onions in a crunchy beer batter, served with smoked chipotle dip.</p>
+          </div>
+        </article>
+
+        <!-- Chocolate Shake -->
+        <article class="reveal group relative rounded-3xl overflow-hidden glass card-hover sm:col-span-2 lg:col-span-1">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New%20chocolate%20milk.JPG?width=1000" alt="Hand-spun chocolate shake topped with whipped cream and chocolate drizzle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" width="1000" height="750">
+            <div class="absolute inset-0 bg-gradient-to-t from-charraised via-charraised/10 to-transparent"></div>
+            <span class="tag-badge absolute top-4 left-4">Hand-Spun</span>
+            <span class="price-tag absolute bottom-4 right-4">$5.95</span>
+          </div>
+          <div class="p-6 pt-8">
+            <h3 class="font-display text-lg">Chocolate Shake</h3>
+            <p class="mt-2 text-sm text-smoke leading-relaxed">Hand-spun chocolate malt shake topped with whipped cream and a chocolate drizzle.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Why Rocket Burger</span>
+        <h2 class="section-title mt-5">Quality You Can Taste In Every Bite.</h2>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="reveal glass rounded-3xl p-8 card-hover">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M4 21c0-9.4 6.4-16 15-16-1 9.4-6.4 16-15 16Z"/><path d="M7 18 18 7"/></svg>
+          </div>
+          <h3 class="font-display text-lg mb-2">Fresh Ingredients</h3>
+          <p class="text-sm text-smoke leading-relaxed">Produce delivered daily and patties hand-formed in-house. Nothing frozen, nothing sitting around.</p>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-8 card-hover" style="transition-delay:.05s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="#111111" class="w-7 h-7"><path d="M13 2 3 14h7l-1 8 11-14h-7l1-6Z"/></svg>
+          </div>
+          <h3 class="font-display text-lg mb-2">Fired Up Fast</h3>
+          <p class="text-sm text-smoke leading-relaxed">From order to counter in under ten minutes, without ever cutting a corner on the cook.</p>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-8 card-hover" style="transition-delay:.1s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 7 22l5-3 5 3-2-7.5"/></svg>
+          </div>
+          <h3 class="font-display text-lg mb-2">Premium Beef</h3>
+          <p class="text-sm text-smoke leading-relaxed">100% USDA choice chuck, smashed fresh on the flat-top for maximum crust and flavor.</p>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-8 card-hover" style="transition-delay:.15s">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center mb-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7"><path d="M9 3v7a2 2 0 0 1-4 0V3"/><path d="M7 10v11"/><path d="M17 3c-1.7 0-3 1.8-3 5s1.3 5 3 5 3-1.8 3-5-1.3-5-3-5Z"/><path d="M17 13v8"/></svg>
+          </div>
+          <h3 class="font-display text-lg mb-2">Made To Order</h3>
+          <p class="text-sm text-smoke leading-relaxed">Every burger is built the moment you order it. Never pre-made, never under a heat lamp.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="relative py-24 lg:py-32 bg-chardeep">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Customer Reviews</span>
+        <h2 class="section-title mt-5">Loved By Regulars. Craved By Everyone Else.</h2>
+      </div>
+
+      <div class="mt-16 grid md:grid-cols-3 gap-8">
+
+        <div class="reveal glass rounded-3xl p-8 card-hover flex flex-col">
+          <span class="quote-mark"></span>
+          <div class="flex gap-1 text-flame -mt-2 mb-4">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+          </div>
+          <p class="text-cream/90 leading-relaxed flex-1">Best smash burger in the city, hands down. That crust on the patty is unreal and the rocket sauce is dangerously good.</p>
+          <div class="mt-6 flex items-center gap-3 pt-6 ticket-divider">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ember to-flame flex items-center justify-center font-mono text-xs text-char font-bold shrink-0">SM</div>
+            <div><p class="font-semibold text-sm">Sarah M.</p><p class="text-xs text-smoke">Verified Diner</p></div>
+          </div>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-8 card-hover flex flex-col" style="transition-delay:.05s">
+          <span class="quote-mark"></span>
+          <div class="flex gap-1 text-flame -mt-2 mb-4">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+          </div>
+          <p class="text-cream/90 leading-relaxed flex-1">The Double Inferno lives up to its name. Real heat, but you can still taste the beef underneath it all.</p>
+          <div class="mt-6 flex items-center gap-3 pt-6 ticket-divider">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ember to-flame flex items-center justify-center font-mono text-xs text-char font-bold shrink-0">JO</div>
+            <div><p class="font-semibold text-sm">James O.</p><p class="text-xs text-smoke">Verified Diner</p></div>
+          </div>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-8 card-hover flex flex-col" style="transition-delay:.1s">
+          <span class="quote-mark"></span>
+          <div class="flex gap-1 text-flame -mt-2 mb-4">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 16.9 5.8 20.3l1.6-6.8L2.2 8.9l6.9-.6L12 2Z"/></svg>
+          </div>
+          <p class="text-cream/90 leading-relaxed flex-1">Fast, fresh, and the loaded fries are dangerously good. It's become our go-to Friday night spot.</p>
+          <div class="mt-6 flex items-center gap-3 pt-6 ticket-divider">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-ember to-flame flex items-center justify-center font-mono text-xs text-char font-bold shrink-0">PK</div>
+            <div><p class="font-semibold text-sm">Priya K.</p><p class="text-xs text-smoke">Verified Diner</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Gallery</span>
+        <h2 class="section-title mt-5">A Closer Look At The Kitchen.</h2>
+      </div>
+
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[160px] sm:auto-rows-[200px]">
+
+        <div class="reveal relative rounded-2xl overflow-hidden group row-span-2">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hamburgers%20grilling%20outdoors%20over%20propane.jpg?width=1100" alt="Burger patties sizzling on an open flame grill" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Sizzle</span>
+        </div>
+
+        <div class="reveal relative rounded-2xl overflow-hidden group" style="transition-delay:.05s">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cheeseburger%202.jpg?width=800" alt="Close up of a stacked cheeseburger" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Stack</span>
+        </div>
+
+        <div class="reveal relative rounded-2xl overflow-hidden group row-span-2" style="transition-delay:.1s">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Smash%20burger%20-%20Cambridge%2C%20MA.jpg?width=1000" alt="Detail shot of a smashed burger patty crust" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Crust</span>
+        </div>
+
+        <div class="reveal relative rounded-2xl overflow-hidden group" style="transition-delay:.15s">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chargrilled%20Chicken%20Burger.jpg?width=800" alt="Golden crispy chicken burger" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Crunch</span>
+        </div>
+
+        <div class="reveal relative rounded-2xl overflow-hidden group" style="transition-delay:.2s">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/OnionRings.JPG?width=800" alt="Basket of golden onion rings" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Rings</span>
+        </div>
+
+        <div class="reveal relative rounded-2xl overflow-hidden group" style="transition-delay:.25s">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/New%20chocolate%20milk.JPG?width=800" alt="Hand-spun chocolate shake in a glass" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-char/90 via-char/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <span class="absolute bottom-4 left-4 font-display text-sm text-cream opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">The Shake</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="locations" class="relative py-24 lg:py-32 bg-chardeep">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Find Us</span>
+        <h2 class="section-title mt-5">Two Locations. One Standard.</h2>
+      </div>
+
+      <div class="mt-16 grid md:grid-cols-2 gap-8">
+
+        <div class="reveal glass rounded-3xl overflow-hidden card-hover grid-texture">
+          <div class="p-8 md:p-10">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="tag-badge">Location 01</span>
+                <h3 class="font-display text-2xl mt-4">Downtown</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 22s7-7.58 7-12A7 7 0 0 0 5 10c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+            </div>
+            <p class="mt-4 text-smoke">214 Ember Street<br>Metro City, MC 10101</p>
+            <p class="mt-3 font-mono text-sm text-cream/80">(555) 010-2024</p>
+
+            <div class="mt-8 pt-6 ticket-divider">
+              <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-flame font-mono mb-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                Opening Hours
+              </div>
+              <ul class="space-y-2 text-sm text-cream/85">
+                <li class="flex justify-between"><span class="text-smoke">Mon – Thu</span><span>11:00 AM – 10:00 PM</span></li>
+                <li class="flex justify-between"><span class="text-smoke">Fri – Sat</span><span>11:00 AM – 11:30 PM</span></li>
+                <li class="flex justify-between"><span class="text-smoke">Sunday</span><span>12:00 PM – 9:00 PM</span></li>
+              </ul>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=214+Ember+Street+Metro+City" target="_blank" rel="noopener" class="btn-secondary mt-8 w-full !py-3">
+              Get Directions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal glass rounded-3xl overflow-hidden card-hover grid-texture" style="transition-delay:.1s">
+          <div class="p-8 md:p-10">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="tag-badge">Location 02</span>
+                <h3 class="font-display text-2xl mt-4">Riverside</h3>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-ember to-flame flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><path d="M12 22s7-7.58 7-12A7 7 0 0 0 5 10c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </div>
+            </div>
+            <p class="mt-4 text-smoke">88 Launch Avenue<br>Riverside District, MC 10245</p>
+            <p class="mt-3 font-mono text-sm text-cream/80">(555) 010-2098</p>
+
+            <div class="mt-8 pt-6 ticket-divider">
+              <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-flame font-mono mb-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                Opening Hours
+              </div>
+              <ul class="space-y-2 text-sm text-cream/85">
+                <li class="flex justify-between"><span class="text-smoke">Mon – Thu</span><span>11:00 AM – 10:00 PM</span></li>
+                <li class="flex justify-between"><span class="text-smoke">Fri – Sat</span><span>11:00 AM – 11:30 PM</span></li>
+                <li class="flex justify-between"><span class="text-smoke">Sunday</span><span>12:00 PM – 9:00 PM</span></li>
+              </ul>
+            </div>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=88+Launch+Avenue+Riverside+District" target="_blank" rel="noopener" class="btn-secondary mt-8 w-full !py-3">
+              Get Directions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 md:px-10">
+      <div class="max-w-2xl reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 class="section-title mt-5">We'd Love To Hear From You.</h2>
+        <p class="mt-5 text-smoke text-lg leading-relaxed">Questions, catering requests, or just want to tell us about your last visit? Send us a message.</p>
+      </div>
+
+      <div class="mt-16 grid lg:grid-cols-5 gap-8">
+
+        <div class="reveal lg:col-span-2 glass rounded-3xl p-8 md:p-10 grid-texture flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-xl mb-8">Contact Details</h3>
+            <div class="space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ember to-flame flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.66 2.61a2 2 0 0 1-.45 2.11L8.1 9.6a16 16 0 0 0 6 6l1.16-1.16a2 2 0 0 1 2.11-.45c.83.32 1.71.54 2.61.66A2 2 0 0 1 22 16.92Z"/></svg>
+                </div>
+                <div><p class="text-sm text-smoke">Call us</p><p class="font-semibold">(555) 010-2024</p></div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ember to-flame flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+                </div>
+                <div><p class="text-sm text-smoke">Email us</p><p class="font-semibold break-all">hello@rocketburger.example</p></div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ember to-flame flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M12 22s7-7.58 7-12A7 7 0 0 0 5 10c0 4.42 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </div>
+                <div><p class="text-sm text-smoke">Visit us</p><p class="font-semibold">Downtown &amp; Riverside</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-8 ticket-divider">
+            <p class="text-xs uppercase tracking-widest text-smoke font-mono mb-4">Follow Along</p>
+            <div class="flex gap-3">
+              <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">IG</a>
+              <a href="#" aria-label="X (Twitter)" class="w-10 h-10 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">X</a>
+              <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">FB</a>
+              <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">TT</a>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="reveal lg:col-span-3 glass rounded-3xl p-8 md:p-10" style="transition-delay:.1s">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label for="name" class="text-xs uppercase tracking-widest text-smoke font-mono">Name</label>
+              <input required type="text" id="name" name="name" placeholder="Your name" class="mt-2 w-full bg-char/60 border border-cream/15 rounded-xl px-4 py-3 text-sm text-cream placeholder:text-smoke/60 transition">
+            </div>
+            <div>
+              <label for="email" class="text-xs uppercase tracking-widest text-smoke font-mono">Email</label>
+              <input required type="email" id="email" name="email" placeholder="you@example.com" class="mt-2 w-full bg-char/60 border border-cream/15 rounded-xl px-4 py-3 text-sm text-cream placeholder:text-smoke/60 transition">
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <label for="subject" class="text-xs uppercase tracking-widest text-smoke font-mono">Subject</label>
+            <select id="subject" name="subject" class="mt-2 w-full bg-char/60 border border-cream/15 rounded-xl px-4 py-3 text-sm text-cream transition">
+              <option>General Inquiry</option>
+              <option>Catering Request</option>
+              <option>Feedback</option>
+              <option>Careers</option>
+            </select>
+          </div>
+
+          <div class="mt-6">
+            <label for="message" class="text-xs uppercase tracking-widest text-smoke font-mono">Message</label>
+            <textarea required id="message" name="message" rows="5" placeholder="Tell us what's on your mind..." class="mt-2 w-full bg-char/60 border border-cream/15 rounded-xl px-4 py-3 text-sm text-cream placeholder:text-smoke/60 transition resize-none"></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary mt-8 w-full sm:w-auto">
+            <span id="submitLabel">Send Message</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="relative bg-chardeep border-t border-cream/10 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+
+      <div>
+        <a href="#home" class="flex items-center gap-2.5">
+          <svg viewBox="0 0 24 24" fill="none" class="w-7 h-7">
+            <path d="M12 2c1 3-2 4.2-2 7.2a4 4 0 0 0 8 0c0-1.2-.5-2.2-1-3.2 1 0 3.4 2.2 3.4 6.4a6.4 6.4 0 0 1-12.8 0c0-4.4 2.4-6.6 4.4-10.4Z" fill="url(#flameGrad)"/>
+          </svg>
+          <span class="font-display text-base">ROCKET<span class="text-gradient">BURGER</span></span>
+        </a>
+        <p class="mt-5 text-sm text-smoke leading-relaxed max-w-xs">Fresh smashed burgers, crispy fries and handcrafted sauces — fired up fresh every single day.</p>
+        <div class="flex gap-3 mt-6">
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">IG</a>
+          <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">X</a>
+          <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">FB</a>
+          <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full glass flex items-center justify-center font-mono text-[10px] hover:border-flame/60 hover:text-flame transition">TT</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-flame mb-5">Quick Links</h4>
+        <ul class="space-y-3 text-sm text-smoke">
+          <li><a href="#menu" class="hover:text-cream transition">Menu</a></li>
+          <li><a href="#why" class="hover:text-cream transition">Why Us</a></li>
+          <li><a href="#reviews" class="hover:text-cream transition">Reviews</a></li>
+          <li><a href="#gallery" class="hover:text-cream transition">Gallery</a></li>
+          <li><a href="#locations" class="hover:text-cream transition">Locations</a></li>
+          <li><a href="#contact" class="hover:text-cream transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-flame mb-5">Opening Hours</h4>
+        <ul class="space-y-3 text-sm text-smoke">
+          <li class="flex justify-between gap-4"><span>Mon – Thu</span><span class="text-cream/80">11am – 10pm</span></li>
+          <li class="flex justify-between gap-4"><span>Fri – Sat</span><span class="text-cream/80">11am – 10pm</span></li>
+          <li class="flex justify-between gap-4"><span>Sunday</span><span class="text-cream/80">12pm – 9pm</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-xs uppercase tracking-widest text-flame mb-5">Locations</h4>
+        <ul class="space-y-4 text-sm text-smoke">
+          <li><span class="text-cream/80 block">Downtown</span>214 Ember Street</li>
+          <li><span class="text-cream/80 block">Riverside</span>88 Launch Avenue</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-cream/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-smoke">
+      <p>&copy; <span id="year"></span> Rocket Burger. All rights reserved.</p>
+      <p class="font-mono">Smashed fresh, served hot.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 500);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('menuIconOpen');
+  const iconClose = document.getElementById('menuIconClose');
+  let menuOpen = false;
+
+  function setMenu(open){
+    menuOpen = open;
+    mobileMenu.classList.toggle('closed', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    menuToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  menuToggle.addEventListener('click', () => setMenu(!menuOpen));
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Sticky navbar background on scroll
+  const navbar = document.getElementById('navbar');
+  function handleNavScroll(){
+    if (window.scrollY > 40){
+      navbar.classList.add('bg-char/80','backdrop-blur-xl','border-b','border-cream/10','shadow-lg','shadow-black/20');
+    } else {
+      navbar.classList.remove('bg-char/80','backdrop-blur-xl','border-b','border-cream/10','shadow-lg','shadow-black/20');
+    }
+  }
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+  handleNavScroll();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Ember particles in hero
+  const hero = document.getElementById('home');
+  const particleHost = document.createElement('div');
+  particleHost.className = 'absolute inset-0 pointer-events-none overflow-hidden z-0';
+  hero.querySelector('.max-w-7xl').style.position = 'relative';
+  hero.appendChild(particleHost);
+  for (let i = 0; i < 16; i++){
+    const p = document.createElement('span');
+    p.className = 'ember-particle';
+    const left = Math.random() * 100;
+    const duration = 5 + Math.random() * 6;
+    const delay = Math.random() * 8;
+    const drift = (Math.random() * 60 - 30) + 'px';
+    p.style.left = left + '%';
+    p.style.setProperty('--drift', drift);
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = delay + 's';
+    particleHost.appendChild(p);
+  }
+
+  // Contact form
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitLabel = document.getElementById('submitLabel');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending...';
+    setTimeout(() => {
+      submitLabel.textContent = 'Message Sent ✓';
+      setTimeout(() => {
+        form.reset();
+        submitLabel.textContent = 'Send Message';
+        submitBtn.disabled = false;
+      }, 2200);
+    }, 900);
+  });
+</script>
+
+</body>
+</html>
